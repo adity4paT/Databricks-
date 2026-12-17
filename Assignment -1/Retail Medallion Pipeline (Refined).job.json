@@ -1,0 +1,47 @@
+{
+  "job_id": 548784884461704,
+  "settings": {
+    "format": "MULTI_TASK",
+    "max_concurrent_runs": 1,
+    "name": "Retail Medallion Pipeline (Refined)",
+    "parameters": [
+      {"default": "workspace", "name": "catalog_name"}
+    ],
+    "parent_path": "/Workspace/Users/wspace.adipat@gmail.com/Assignment -1",
+    "performance_target": "PERFORMANCE_OPTIMIZED",
+    "queue": {"enabled": true},
+    "tasks": [
+      {
+        "task_key": "bronze",
+        "notebook_task": {
+          "notebook_path": "/Workspace/Users/wspace.adipat@gmail.com/Assignment -1/Bronze Ingestion Refined",
+          "source": "WORKSPACE",
+          "base_parameters": {"job_id": "{{job.id}}", "job_run_id": "{{job.run_id}}"}
+        },
+        "run_if": "ALL_SUCCESS"
+      },
+      {
+        "task_key": "silver",
+        "depends_on": [{"task_key": "bronze"}],
+        "notebook_task": {
+          "notebook_path": "/Workspace/Users/wspace.adipat@gmail.com/Assignment -1/Silver Ingestion Refined",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS"
+      },
+      {
+        "task_key": "gold",
+        "depends_on": [{"task_key": "silver"}],
+        "notebook_task": {
+          "notebook_path": "/Workspace/Users/wspace.adipat@gmail.com/Assignment -1/Gold Ingestion Refined",
+          "source": "WORKSPACE"
+        },
+        "run_if": "ALL_SUCCESS"
+      }
+    ],
+    "trigger": {
+      "file_arrival": {"url": "/Volumes/workspace/default/mini-retail-data-pipeline/"},
+      "pause_status": "UNPAUSED"
+    }
+  }
+}

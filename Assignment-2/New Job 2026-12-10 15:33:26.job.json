@@ -1,0 +1,12 @@
+{
+  "job_id": 247798830500748,
+  "settings": {
+    "format": "MULTI_TASK",
+    "max_concurrent_runs": 1,
+    "name": "New Job 2026-12-10 15:33:26",
+    "parent_path": "/Workspace/Users/wspace.adipat@gmail.com/Assignment-2",
+    "performance_target": "PERFORMANCE_OPTIMIZED",
+    "queue": {"enabled": true}
+  },
+  "note": "Unused placeholder job for Assignment-2; tasks to be configured later."
+}
